@@ -175,6 +175,116 @@
       line-height: 1.55;
     }
     #communication-content .resource-example ul { margin-top: 10px; }
+    #recruiting-101-content .resources-description {
+      margin-bottom: 14px;
+      color: #4f5f7a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    #recruiting-101-content article { padding: 24px clamp(20px, 3vw, 30px); }
+    #recruiting-101-content article > h3 {
+      margin-bottom: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e1e8f2;
+      font-size: 21px;
+    }
+    #recruiting-101-content h4 { margin: 20px 0 8px; font-size: 15px; }
+    #recruiting-101-content table {
+      width: 100%;
+      margin: 10px 0 16px;
+      border-collapse: collapse;
+      color: #3d4e68;
+      font-size: 13px;
+    }
+    #recruiting-101-content th,
+    #recruiting-101-content td {
+      border: 1px solid #d5deea;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    #recruiting-101-content th { background: #edf3fb; color: #0b1f4b; }
+    #recruiting-101-content .resources-tip,
+    #recruiting-101-content .resources-important,
+    #recruiting-101-content .resources-last-reviewed {
+      margin: 16px 0;
+      border-left: 4px solid #c9962e;
+      border-radius: 0 6px 6px 0;
+      padding: 12px 14px;
+      background: #fff8e8;
+      color: #263b5c;
+      line-height: 1.55;
+    }
+    #recruiting-101-content .resources-important { border-left-color: #a33a3a; background: #fff3f3; }
+    #recruiting-101-content .resources-link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      margin-top: 10px;
+      padding: 0;
+      list-style: none;
+    }
+    #recruiting-101-content .resources-link-grid a { color: #0b1f4b; font-weight: 700; }
+    #recruiting-101-checklist {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+      padding: 0;
+      list-style: none;
+    }
+    #recruiting-101-checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #3d4e68;
+    }
+    #recruiting-101-checklist input { margin-top: 3px; }
+    #recruiting-101-checklist progress { width: 220px; height: 16px; margin: 8px 0; }
+    .nil-calculator {
+      max-width: 520px;
+      margin: 12px 0;
+      border: 1px solid #d5deea;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+    .nil-calculator label {
+      display: block;
+      margin: 10px 0 4px;
+      color: #0b1f4b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nil-calculator input {
+      width: 100%;
+      border: 1px solid #b9c6d8;
+      border-radius: 5px;
+      padding: 8px 10px;
+    }
+    .nil-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .nil-results div {
+      border-radius: 6px;
+      padding: 10px;
+      background: #edf3fb;
+      color: #263b5c;
+      font-size: 13px;
+    }
+    .nil-results strong {
+      display: block;
+      margin-top: 3px;
+      color: #0b1f4b;
+      font-size: 18px;
+    }
+    @media (max-width: 760px) {
+      #recruiting-101-content .resources-link-grid { grid-template-columns: 1fr; }
+      #recruiting-101-content table { display: block; overflow-x: auto; }
+      .nil-results { grid-template-columns: 1fr; }
+    }
     #athletic-development-content.resources-guide article,
     #communication-content.resources-guide article.communication-card {
       padding: 24px clamp(20px, 3vw, 30px);
@@ -579,6 +689,14 @@
             <img class="resources-topic-logo" id="resources-topic-logo" alt="" hidden>
             <h2 id="resources-topic-title"></h2>
           </div>
+          <nav class="resources-subnav" id="recruiting-101-subnav" aria-label="Recruiting 101 sections" hidden>
+            <a href="resources.html?topic=recruiting-101&amp;section=college-football-landscape">College Football Landscape</a>
+            <a href="resources.html?topic=recruiting-101&amp;section=academics-eligibility">Academics &amp; Eligibility</a>
+            <a href="resources.html?topic=recruiting-101&amp;section=offers-scholarships">Offers &amp; Scholarships</a>
+            <a href="resources.html?topic=recruiting-101&amp;section=nil-revenue-sharing">NIL &amp; Revenue Sharing</a>
+            <a href="resources.html?topic=recruiting-101&amp;section=recruiting-rules">Recruiting Rules &amp; Regulations</a>
+            <a href="resources.html?topic=recruiting-101&amp;section=athlete-parent-guide">Athlete &amp; Parent Guide</a>
+          </nav>
           <p id="resources-topic-placeholder">Content coming soon.</p>
           <div class="resources-guide" id="athletic-development-content" hidden>
             <article data-section="testing-performance-metrics">
@@ -3061,6 +3179,407 @@ John Doe</pre>
               </ul>
             </article>
           </div>
+          <div class="resources-guide" id="recruiting-101-content" hidden>
+            <article data-section="college-football-landscape">
+              <h3>College Football Landscape</h3>
+              <p class="resources-description">Understand the different levels of college football, how recruiting rankings work, how college programs operate and where you may find the best opportunities.</p>
+
+              <h4>1.1 Understanding college football divisions</h4>
+              <p>College football offers opportunities at multiple levels. Each level has different competitive standards, financial aid opportunities, academic requirements and recruiting practices.</p>
+              <table>
+                <thead><tr><th>Level</th><th>Description</th><th>Athletic scholarships</th></tr></thead>
+                <tbody>
+                  <tr><td>Division I - FBS</td><td>Highest NCAA football subdivision, including major conferences and independent programs.</td><td>Available</td></tr>
+                  <tr><td>Division I - FCS</td><td>Division I football featuring a national championship playoff.</td><td>Varies by program</td></tr>
+                  <tr><td>Division II</td><td>Competitive college football with an emphasis on balancing academics and athletics.</td><td>Available; often partial</td></tr>
+                  <tr><td>Division III</td><td>College football emphasizing the overall student-athlete experience.</td><td>No athletic scholarships</td></tr>
+                  <tr><td>NAIA</td><td>Separate collegiate athletic association offering competitive four-year programs.</td><td>Available</td></tr>
+                  <tr><td>JUCO</td><td>Two-year college programs that can provide development and transfer opportunities.</td><td>Varies by association and division</td></tr>
+                </tbody>
+              </table>
+              <p>Athletes should understand that competing at the highest possible level does not necessarily mean finding the best opportunity for their individual development.</p>
+
+              <h4>1.2 Understanding college football conferences</h4>
+              <ul>
+                <li>Power Four conferences: ACC, Big Ten, Big 12 and SEC.</li>
+                <li>Other FBS conferences and independent programs.</li>
+                <li>FCS conferences and championship structure.</li>
+                <li>Division II and Division III conferences.</li>
+                <li>Conference realignment and its impact on recruiting.</li>
+                <li>Differences in program resources, exposure and competition.</li>
+              </ul>
+
+              <h4>1.3 Recruiting rankings and star ratings</h4>
+              <p>Third-party recruiting organizations evaluate high school athletes using different methods.</p>
+              <table>
+                <thead><tr><th>Rating</th><th>General interpretation</th></tr></thead>
+                <tbody>
+                  <tr><td>5-star</td><td>Prospects considered among the nation's most elite recruits.</td></tr>
+                  <tr><td>4-star</td><td>Highly rated prospects projected to compete at a high collegiate level.</td></tr>
+                  <tr><td>3-star</td><td>Recognized college prospects with varying developmental projections.</td></tr>
+                  <tr><td>2-star</td><td>Evaluated prospects with lower recruiting-service projections.</td></tr>
+                  <tr><td>Unranked</td><td>Athletes who have not received a published rating from a particular service.</td></tr>
+                </tbody>
+              </table>
+              <p>Evaluations may consider athletic ability, verified measurables, game film, positional size, competition level, college interest and developmental potential.</p>
+              <p class="resources-important"><strong>Important:</strong> Star ratings are third-party opinions, not NCAA classifications or guarantees of scholarship opportunities.</p>
+
+              <h4>1.4 Understanding college football coaching staffs</h4>
+              <table>
+                <thead><tr><th>Position</th><th>Responsibilities</th></tr></thead>
+                <tbody>
+                  <tr><td>Head Coach</td><td>Overall program leadership and major personnel decisions.</td></tr>
+                  <tr><td>Offensive Coordinator</td><td>Offensive scheme and player development.</td></tr>
+                  <tr><td>Defensive Coordinator</td><td>Defensive scheme and player development.</td></tr>
+                  <tr><td>Position Coach</td><td>Position-specific evaluation, recruiting and development.</td></tr>
+                  <tr><td>General Manager</td><td>Roster planning, personnel strategy and resource management.</td></tr>
+                  <tr><td>Recruiting Coordinator</td><td>Organizes recruiting activities and prospect communication.</td></tr>
+                  <tr><td>Player Personnel Staff</td><td>Identifies and evaluates potential recruits.</td></tr>
+                  <tr><td>Strength &amp; Conditioning Coach</td><td>Physical development and performance preparation.</td></tr>
+                  <tr><td>Compliance Staff</td><td>Ensures the program follows applicable athletic regulations.</td></tr>
+                </tbody>
+              </table>
+              <p>Responsibilities vary by institution.</p>
+
+              <h4>1.5 Understanding how colleges evaluate prospects</h4>
+              <ul>
+                <li>Positional height and weight.</li>
+                <li>Verified speed, agility and explosiveness.</li>
+                <li>Position-specific technique.</li>
+                <li>Game film and production.</li>
+                <li>Level of high school competition.</li>
+                <li>Academic performance.</li>
+                <li>Character and leadership.</li>
+                <li>Coachability.</li>
+                <li>Long-term developmental potential.</li>
+                <li>Current roster needs.</li>
+              </ul>
+              <p class="resources-tip"><strong>Gridiron Tip:</strong> Focus on becoming the best possible prospect rather than chasing a specific star rating.</p>
+              <h4>Helpful links</h4>
+              <ul class="resources-link-grid">
+                <li><a href="https://www.ncaa.org/" target="_blank" rel="noopener">NCAA</a></li>
+                <li><a href="https://web3.ncaa.org/directory/" target="_blank" rel="noopener">NCAA School Directory</a></li>
+                <li><a href="https://www.naia.org/" target="_blank" rel="noopener">NAIA</a></li>
+                <li><a href="https://www.njcaa.org/" target="_blank" rel="noopener">NJCAA</a></li>
+                <li><a href="https://247sports.com/" target="_blank" rel="noopener">247Sports</a></li>
+                <li><a href="https://www.on3.com/" target="_blank" rel="noopener">On3</a></li>
+              </ul>
+            </article>
+
+            <article data-section="academics-eligibility">
+              <h3>Academics &amp; Eligibility</h3>
+              <p class="resources-description">Learn how academic performance impacts recruiting opportunities, college admissions, athletic eligibility and long-term success.</p>
+
+              <h4>2.1 NCAA Eligibility Center</h4>
+              <p>The NCAA Eligibility Center evaluates prospective student-athletes to determine whether they satisfy applicable academic and athletic participation requirements.</p>
+              <ul>
+                <li>Create an NCAA Eligibility Center account.</li>
+                <li>Obtain your NCAA identification number.</li>
+                <li>Review approved high school courses.</li>
+                <li>Submit official transcripts through your school.</li>
+                <li>Complete athletics participation information.</li>
+                <li>Request final certification when appropriate.</li>
+                <li>Communicate with your high school counselor.</li>
+              </ul>
+              <p>Account and certification requirements differ by division and student circumstances.</p>
+              <p><a class="profile-action-button" href="https://web3.ncaa.org/ecwr3/" target="_blank" rel="noopener">Register with the NCAA Eligibility Center</a></p>
+
+              <h4>2.2 Academic eligibility requirements</h4>
+              <table>
+                <thead><tr><th>Requirement</th><th>Division I</th><th>Division II</th></tr></thead>
+                <tbody>
+                  <tr><td>NCAA-approved core courses</td><td>16</td><td>16</td></tr>
+                  <tr><td>Minimum NCAA core GPA under the standard initial-eligibility pathway</td><td>2.3</td><td>2.2</td></tr>
+                  <tr><td>NCAA academic certification</td><td>Required</td><td>Required</td></tr>
+                  <tr><td>SAT/ACT for NCAA initial eligibility</td><td>Not required</td><td>Not required</td></tr>
+                </tbody>
+              </table>
+              <p>College admission requirements may be higher than NCAA minimum requirements. Review individual circumstances and alternative eligibility pathways with the Eligibility Center.</p>
+              <ul>
+                <li>Difference between cumulative GPA and NCAA core GPA.</li>
+                <li>Approved high school courses.</li>
+                <li>Graduation requirements.</li>
+                <li>Honors and AP courses.</li>
+                <li>SAT and ACT requirements for individual universities.</li>
+                <li>Division III eligibility and admissions.</li>
+                <li>NAIA and junior college eligibility.</li>
+              </ul>
+
+              <h4>2.3 Academics and recruiting opportunities</h4>
+              <p>Strong academic performance can expand a potential school list, improve admissions opportunities and make additional financial aid available. Do not aim to simply meet minimum eligibility requirements; strive to maintain the strongest academic profile possible.</p>
+
+              <h4>2.4 Academic scholarships and financial aid</h4>
+              <ul>
+                <li>Academic scholarships</li><li>Athletic scholarships</li><li>Merit-based scholarships</li>
+                <li>Need-based financial aid</li><li>Federal and state grants</li><li>Student loans</li>
+                <li>Institutional financial aid</li><li>Outside scholarship opportunities</li>
+              </ul>
+
+              <h4>2.5 Preparing academically for college</h4>
+              <p>Build strong time management and study habits. Research majors, tutoring, academic support services, course scheduling and how to balance football responsibilities with education.</p>
+              <h4>Academic Readiness Checklist</h4>
+              <p><strong id="academic-checklist-count">0/9 complete</strong></p>
+              <progress id="academic-checklist-progress" max="9" value="0"></progress>
+              <ul id="recruiting-101-checklist">
+                <li><label><input type="checkbox"> Meet with my high school guidance counselor</label></li>
+                <li><label><input type="checkbox"> Review NCAA-approved core courses</label></li>
+                <li><label><input type="checkbox"> Create my appropriate Eligibility Center account</label></li>
+                <li><label><input type="checkbox"> Track my GPA and core-course progress</label></li>
+                <li><label><input type="checkbox"> Upload my report card to Gridiron</label></li>
+                <li><label><input type="checkbox"> Research college admission requirements</label></li>
+                <li><label><input type="checkbox"> Research potential academic majors</label></li>
+                <li><label><input type="checkbox"> Complete required financial aid applications</label></li>
+                <li><label><input type="checkbox"> Confirm final academic eligibility</label></li>
+              </ul>
+              <h4>Helpful links</h4>
+              <ul class="resources-link-grid">
+                <li><a href="https://web3.ncaa.org/ecwr3/" target="_blank" rel="noopener">NCAA Eligibility Center</a></li>
+                <li><a href="https://www.ncaa.org/sports/2013/11/27/division-i-initial-eligibility.aspx" target="_blank" rel="noopener">Division I Requirements</a></li>
+                <li><a href="https://www.ncaa.org/sports/2013/11/27/division-ii-initial-eligibility.aspx" target="_blank" rel="noopener">Division II Requirements</a></li>
+                <li><a href="https://www.playnaia.org/" target="_blank" rel="noopener">PlayNAIA Eligibility</a></li>
+                <li><a href="https://studentaid.gov/" target="_blank" rel="noopener">Federal Student Aid</a></li>
+                <li><a href="https://www.collegeboard.org/" target="_blank" rel="noopener">College Board</a></li>
+                <li><a href="https://www.act.org/" target="_blank" rel="noopener">ACT</a></li>
+                <li><a href="https://collegescorecard.ed.gov/" target="_blank" rel="noopener">College Scorecard</a></li>
+              </ul>
+            </article>
+
+            <article data-section="offers-scholarships">
+              <h3>Offers &amp; Scholarships</h3>
+              <p class="resources-description">Understand the different types of college football offers, scholarship opportunities, commitments and financial agreements before making a decision.</p>
+
+              <h4>3.1 Understanding the different types of offers</h4>
+              <table>
+                <thead><tr><th>Offer type</th><th>Explanation</th></tr></thead>
+                <tbody>
+                  <tr><td>Verbal Offer</td><td>A coach verbally communicates an opportunity to join the program, potentially with athletic aid.</td></tr>
+                  <tr><td>Committable Offer</td><td>The program is currently prepared to accept the athlete's verbal commitment.</td></tr>
+                  <tr><td>Non-Committable Offer</td><td>An informal offer where the program may require further evaluation or approval before accepting a commitment.</td></tr>
+                  <tr><td>Conditional Offer</td><td>An opportunity dependent on academic, athletic or other stated requirements.</td></tr>
+                  <tr><td>Preferred Walk-On (PWO)</td><td>A recruited roster opportunity that generally does not include initial athletic scholarship money.</td></tr>
+                  <tr><td>Walk-On Opportunity</td><td>An opportunity to earn a roster position, potentially through a tryout.</td></tr>
+                  <tr><td>Written Offer of Athletics Aid</td><td>A formal written financial aid offer governed by applicable signing rules and agreement terms.</td></tr>
+                </tbody>
+              </table>
+              <p>Committable and non-committable are informal recruiting terms, not standardized NCAA offer classifications.</p>
+
+              <h4>3.2 Understanding athletic scholarships</h4>
+              <ul>
+                <li>Full athletic scholarships and partial athletic scholarships.</li>
+                <li>Tuition and fees, housing and meal plans, books and educational expenses.</li>
+                <li>Cost-of-attendance benefits and scholarship duration.</li>
+                <li>Scholarship renewal and protections.</li>
+                <li>Academic aid combined with athletic aid.</li>
+                <li>Medical and injury-related considerations.</li>
+              </ul>
+              <p>Request written details regarding what is covered and what financial responsibilities remain.</p>
+
+              <h4>3.3 What happens when you receive an offer?</h4>
+              <ol>
+                <li>Thank the coaching staff for the opportunity.</li>
+                <li>Confirm exactly what type of offer is being extended.</li>
+                <li>Determine whether the offer is currently committable.</li>
+                <li>Ask about the program's recruiting timeline.</li>
+                <li>Discuss the opportunity with your family.</li>
+                <li>Add the offer to your Gridiron recruiting profile.</li>
+                <li>Evaluate the school academically, athletically and financially.</li>
+                <li>Maintain communication with the coaching staff.</li>
+              </ol>
+
+              <h4>3.4 Understanding commitments</h4>
+              <ul>
+                <li>Verbal commitments and public commitment announcements.</li>
+                <li>Decommitments and continuing recruitment after a verbal commitment.</li>
+                <li>Early and regular signing periods.</li>
+                <li>Written athletics aid agreements and early enrollment.</li>
+                <li>Coaching changes after committing.</li>
+              </ul>
+              <p>A verbal commitment is generally nonbinding. Written agreements carry different obligations and may trigger recruiting-contact restrictions.</p>
+              <p>The former NCAA National Letter of Intent program has been replaced by a written athletics aid signing framework. Families should review current signing rules rather than relying on older NLI information.</p>
+
+              <h4>3.5 Questions to ask before accepting an offer</h4>
+              <ul>
+                <li>Is my offer committable today?</li>
+                <li>Is this a scholarship or walk-on opportunity?</li>
+                <li>What expenses does my scholarship cover?</li>
+                <li>How many players are you recruiting at my position?</li>
+                <li>Is there a deadline to accept?</li>
+                <li>What happens if my position coach leaves?</li>
+                <li>What happens if I suffer an injury?</li>
+                <li>What is the academic expectation?</li>
+                <li>What is the projected development plan?</li>
+                <li>Can I review the financial agreement in writing?</li>
+              </ul>
+
+              <h4>3.6 Comparing scholarship opportunities</h4>
+              <table>
+                <thead><tr><th>Category</th><th>University A</th><th>University B</th><th>University C</th></tr></thead>
+                <tbody>
+                  <tr><td>Division</td><td>FBS</td><td>FCS</td><td>D2</td></tr>
+                  <tr><td>Annual tuition and expenses</td><td>$45,000</td><td>$35,000</td><td>$30,000</td></tr>
+                  <tr><td>Total grants and scholarships</td><td>$45,000</td><td>$28,000</td><td>$20,000</td></tr>
+                  <tr><td>Remaining annual cost</td><td>$0</td><td>$7,000</td><td>$10,000</td></tr>
+                  <tr><td>Estimated playing opportunity</td><td>Limited initially</td><td>Competitive</td><td>Strong</td></tr>
+                  <tr><td>Academic fit</td><td>Excellent</td><td>Good</td><td>Excellent</td></tr>
+                </tbody>
+              </table>
+              <p class="resources-important"><strong>Illustrative figures only.</strong> Not actual university offers or guaranteed playing opportunities.</p>
+              <h4>Helpful links</h4>
+              <ul class="resources-link-grid">
+                <li><a href="https://www.ncaa.org/sports/2023/6/8/scholarships.aspx" target="_blank" rel="noopener">NCAA Scholarships &amp; Financial Aid</a></li>
+                <li><a href="https://www.ncaa.org/sports/2023/6/8/recruiting.aspx" target="_blank" rel="noopener">NCAA Recruiting and Signing Information</a></li>
+                <li><a href="https://studentaid.gov/" target="_blank" rel="noopener">Federal Student Aid</a></li>
+                <li><a href="https://web3.ncaa.org/lsdbi/" target="_blank" rel="noopener">NCAA Rules Database</a></li>
+              </ul>
+            </article>
+
+            <article data-section="nil-revenue-sharing">
+              <h3>NIL &amp; Revenue Sharing</h3>
+              <p class="resources-description">Understand the financial opportunities available to college athletes, how NIL works, revenue sharing, athlete representation and the importance of protecting your financial future.</p>
+
+              <h4>4.1 What is NIL?</h4>
+              <p>NIL stands for Name, Image and Likeness. It allows student-athletes to receive compensation for permitted commercial use of their personal identity.</p>
+              <ul>
+                <li>Social media promotions</li><li>Brand sponsorships</li><li>Autograph signings</li>
+                <li>Merchandise sales</li><li>Youth football camps</li><li>Commercial appearances</li>
+                <li>Personal endorsements</li><li>Promotional content</li><li>Public speaking engagements</li>
+              </ul>
+
+              <h4>4.2 Understanding NIL vs. revenue sharing</h4>
+              <table>
+                <thead><tr><th>Category</th><th>Third-Party NIL</th><th>Revenue Sharing</th></tr></thead>
+                <tbody>
+                  <tr><td>Who pays the athlete?</td><td>Outside businesses or permitted third parties</td><td>Participating universities</td></tr>
+                  <tr><td>Purpose</td><td>Commercial use of an athlete's NIL</td><td>Direct institutional compensation and benefits</td></tr>
+                  <tr><td>Compensation</td><td>Negotiated agreements</td><td>Determined by the university</td></tr>
+                  <tr><td>Guaranteed?</td><td>Depends on the contract</td><td>Depends on the contract</td></tr>
+                  <tr><td>Oversight</td><td>Applicable NIL regulations and NIL Go</td><td>Institutional reporting through CAPS</td></tr>
+                </tbody>
+              </table>
+              <p>For the 2026-27 academic year, participating universities have an institutional revenue-sharing cap of approximately $21.58 million across their athletic programs. This is not a football-only budget, and universities determine how to allocate available funds.</p>
+
+              <h4>4.3 Understanding an athlete's NIL value</h4>
+              <ul>
+                <li>Athletic ability and projected performance.</li><li>Position played.</li><li>Recruiting rankings.</li>
+                <li>Demand from college programs.</li><li>Social media presence and engagement.</li>
+                <li>Personal reputation.</li><li>Leadership and character.</li><li>Market size.</li>
+                <li>Brand compatibility.</li><li>Community involvement.</li><li>College program exposure.</li>
+              </ul>
+              <p>Publicly reported NIL valuations are estimates, not necessarily actual earnings or guaranteed offers.</p>
+
+              <h4>4.4 Agents and athlete representation</h4>
+              <p>NIL agents, sports marketing agencies, contract attorneys, financial advisors, accountants and recruiting consultants provide different kinds of services.</p>
+              <h4>Questions to ask an NIL agent</h4>
+              <ul>
+                <li>What services do you provide?</li><li>What percentage do you charge?</li><li>Do you charge upfront fees?</li>
+                <li>Who are your current clients?</li><li>Is the agreement exclusive?</li><li>How long does the agreement last?</li>
+                <li>Can I terminate the agreement?</li><li>Do you receive compensation on revenue-sharing agreements?</li>
+                <li>Who handles contract negotiations?</li><li>Do you have relationships that create conflicts of interest?</li>
+                <li>Are you properly registered where required?</li>
+              </ul>
+
+              <h4>4.5 Understanding contracts</h4>
+              <table>
+                <thead><tr><th>Contract term</th><th>Explanation</th></tr></thead>
+                <tbody>
+                  <tr><td>Guaranteed Compensation</td><td>Money contractually owed subject to the agreement's conditions.</td></tr>
+                  <tr><td>Performance Incentives</td><td>Additional compensation tied to specified achievements where permitted.</td></tr>
+                  <tr><td>Exclusivity</td><td>Restrictions on working with competing businesses or representatives.</td></tr>
+                  <tr><td>Deliverables</td><td>Activities the athlete must complete.</td></tr>
+                  <tr><td>Contract Term</td><td>The duration of the agreement.</td></tr>
+                  <tr><td>Termination Clause</td><td>Conditions under which the agreement can end.</td></tr>
+                  <tr><td>Morality Clause</td><td>Conduct requirements that may affect the agreement.</td></tr>
+                  <tr><td>Intellectual Property</td><td>Rights associated with the athlete's name, image, likeness and content.</td></tr>
+                  <tr><td>Payment Schedule</td><td>When and how payments will be made.</td></tr>
+                  <tr><td>Repayment Clause</td><td>Conditions that may require compensation to be returned.</td></tr>
+                </tbody>
+              </table>
+              <p class="resources-tip"><strong>Gridiron Tip:</strong> Never sign an agreement you do not fully understand. Have significant contracts reviewed by a qualified attorney who understands collegiate athletics.</p>
+
+              <h4>4.6 Understanding NIL Go and compliance</h4>
+              <p>NIL Go is a reporting and review platform used to evaluate applicable third-party NIL agreements for compliance. Division I reporting generally applies to qualifying third-party deals totaling $600 or more, with specific rules and deadlines for incoming high school recruits and transfer athletes.</p>
+              <ul>
+                <li>Reporting NIL agreements.</li><li>Legitimate commercial purposes.</li><li>Reasonable compensation.</li>
+                <li>High school NIL regulations.</li><li>State and athletic association requirements.</li>
+                <li>Working with university compliance departments.</li><li>Recordkeeping.</li>
+              </ul>
+
+              <h4>4.7 Financial literacy and taxes</h4>
+              <ul>
+                <li>Gross income versus take-home income.</li><li>Federal and state income taxes.</li>
+                <li>Potential self-employment taxes.</li><li>Budgeting and saving for taxes.</li>
+                <li>Emergency savings and responsible spending.</li><li>Long-term financial planning.</li>
+                <li>Avoiding financial scams.</li><li>Keeping business and financial records.</li>
+              </ul>
+              <p>NIL compensation can generate taxable income, including certain noncash benefits.</p>
+              <h4>Illustrative NIL earnings calculator</h4>
+              <div class="nil-calculator">
+                <label for="nil-gross">Annual gross compensation ($)</label>
+                <input id="nil-gross" type="number" min="0" step="1000" value="100000">
+                <label for="nil-agent-rate">Agent fee (%)</label>
+                <input id="nil-agent-rate" type="number" min="0" max="100" step="1" value="5">
+                <label for="nil-tax-rate">Estimated tax reserve (%)</label>
+                <input id="nil-tax-rate" type="number" min="0" max="100" step="1" value="30">
+                <div class="nil-results">
+                  <div>Agent fees<strong id="nil-agent-result">$5,000</strong></div>
+                  <div>Tax reserve<strong id="nil-tax-result">$30,000</strong></div>
+                  <div>Remaining compensation<strong id="nil-remaining-result">$65,000</strong></div>
+                </div>              </div>
+              <p class="resources-important">Educational illustration only. Actual taxes, deductions, expenses and representation fees vary.</p>
+              <h4>Helpful links</h4>
+              <ul class="resources-link-grid">
+                <li><a href="https://www.ncaa.org/sports/2021/6/30/nil-information.aspx" target="_blank" rel="noopener">NCAA NIL Information</a></li>
+                <li><a href="https://college-sports-commission.org/" target="_blank" rel="noopener">College Sports Commission</a></li>
+                <li><a href="https://nilgo.com/" target="_blank" rel="noopener">NIL Go Information</a></li>
+                <li><a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS NIL Tax Information</a></li>
+              </ul>
+            </article>
+
+            <article data-section="recruiting-rules">
+              <h3>Recruiting Rules &amp; Regulations</h3>
+              <p class="resources-description">Stay informed about recruiting calendars, communication rules, eligibility, roster management and compliance.</p>
+              <p class="resources-last-reviewed"><strong>Last reviewed:</strong> December 14, 2026</p>
+              <h4>5.1 Recruiting calendars</h4>
+              <table><thead><tr><th>Period</th><th>General explanation</th></tr></thead><tbody>
+                <tr><td>Contact</td><td>Permitted in-person recruiting contact, including certain off-campus interactions.</td></tr>
+                <tr><td>Evaluation</td><td>Coaches may evaluate prospects but face off-campus conversation restrictions.</td></tr>
+                <tr><td>Quiet</td><td>In-person recruiting contact is generally restricted to campus.</td></tr>
+                <tr><td>Dead</td><td>In-person contact, evaluations and recruiting visits are prohibited.</td></tr>
+              </tbody></table>
+              <h4>5.2 Communication and the transfer portal</h4>
+              <ul><li>Rules govern calls, texts, direct messages, email and high school visits.</li><li>Grade-level restrictions and communication limits vary by division and sport.</li><li>The transfer portal allows eligible athletes to explore transferring.</li><li>Transfer windows, eligibility, academic credit and scholarship terms require individual review.</li></ul>
+              <h4>5.3 Roster limits and eligibility</h4>
+              <ul><li>Division I football roster limits and transition rules generally affect 105-player rosters.</li><li>Redshirt, medical hardship, early enrollment and graduate transfer terms vary under current rules.</li><li>Ask coaches how many athletes they plan to recruit and carry at your position.</li><li>Review current 2026-27 age-based eligibility rules and your enrollment year.</li></ul>
+              <h4>5.4 Recruiting regulations</h4>
+              <ul><li>Recruiting inducements and improper benefits.</li><li>Amateurism and professional participation rules.</li><li>High school NIL restrictions and signing rules.</li><li>Scholarship protections and recruiting violations.</li><li>Contact the university compliance department when a rule is uncertain.</li></ul>
+              <p class="resources-important">Recruiting rules change frequently. Verify current regulations with the NCAA, conference, university compliance office or a qualified adviser.</p>
+              <h4>Helpful links</h4>
+              <ul class="resources-link-grid"><li><a href="https://www.ncaa.org/sports/2021/6/8/recruiting-calendars.aspx" target="_blank" rel="noopener">NCAA Recruiting Calendars</a></li><li><a href="https://web3.ncaa.org/lsdbi/" target="_blank" rel="noopener">NCAA Rules Database</a></li><li><a href="https://www.ncaa.org/sports/2019/10/31/transfer-portal.aspx" target="_blank" rel="noopener">NCAA Transfer Rules</a></li><li><a href="https://college-sports-commission.org/" target="_blank" rel="noopener">College Sports Commission</a></li></ul>
+            </article>
+
+            <article data-section="athlete-parent-guide">
+              <h3>Athlete &amp; Parent Guide</h3>
+              <p class="resources-description">Help athletes and families navigate recruiting together, evaluate opportunities and make informed decisions.</p>
+              <h4>6.1 The athlete's responsibilities</h4>
+              <ul><li>Maintain academic performance and athletic development.</li><li>Communicate directly with college coaches.</li><li>Keep the recruiting profile current and set realistic goals.</li><li>Prepare for visits and demonstrate leadership, character and accountability.</li><li>Research programs and make informed decisions.</li></ul>
+              <p>College coaches are recruiting the athlete, not the parent.</p>
+              <h4>6.2 The parent's responsibilities</h4>
+              <ul><li>Provide encouragement and help organize travel and recruiting activities.</li><li>Monitor academics and support athletic development.</li><li>Review financial, scholarship and contractual agreements.</li><li>Encourage independent communication and protect the athlete's long-term interests.</li></ul>
+              <h4>Common parent mistakes</h4>
+              <ul><li>Communicating with coaches too frequently on the athlete's behalf.</li><li>Comparing the athlete to peers or focusing only on rankings and Power Four programs.</li><li>Pressuring a premature commitment or making decisions based only on NIL.</li><li>Ignoring academics or criticizing coaches and athletes publicly.</li></ul>
+              <h4>6.3 Levels of recruiting interest</h4>
+              <table><thead><tr><th>Level</th><th>General indicators</th></tr></thead><tbody>
+                <tr><td>1 - General Awareness</td><td>Questionnaires, social media follows and mass camp invitations.</td></tr>
+                <tr><td>2 - Initial Evaluation</td><td>Requests for film, measurables, transcripts or additional information.</td></tr>
+                <tr><td>3 - Developing Interest</td><td>Personalized communication, position coach contact and individual evaluations.</td></tr>
+                <tr><td>4 - Active Recruitment</td><td>Consistent communication, visit invitations and recruiting discussions.</td></tr>
+                <tr><td>5 - Offer &amp; Priority</td><td>Confirmed offers and direct conversations about roster opportunities.</td></tr>
+              </tbody></table>
+              <p class="resources-important">These are illustrative indicators, not official recruiting classifications or guarantees of interest.</p>
+              <h4>6.4 Evaluating college programs</h4>
+              <ul><li>Academics and degree programs.</li><li>Player development and playing opportunity.</li><li>Coaching stability and scheme fit.</li><li>Campus life, location and culture.</li><li>Financial opportunity and remaining cost.</li><li>Alumni network and life-after-football support.</li><li>Health, wellness and medical care.</li></ul>
+            </article>
+          </div>
           <div class="resources-guide" id="considerations-content" hidden>
             <article>
               <h3>Academic Fit</h3>
@@ -3218,7 +3737,7 @@ John Doe</pre>
       });
       document.getElementById('resources-topic-title').textContent = isCollegeVisits && visitsSection === 'considerations' ? 'School Considerations' : title;
       const hasAthleticContent = topic === 'athletic-development' && ['strength-development', 'speed-acceleration', 'mobility-recovery', 'testing-performance-metrics', 'coaching', 'nutrition'].includes(athleticSection);
-      document.getElementById('resources-topic-placeholder').hidden = hasAthleticContent || topic === 'highlight-film' || topic === 'social-media-communication' || topic === 'camps-showcases' || isCollegeVisits;
+      document.getElementById('resources-topic-placeholder').hidden = hasAthleticContent || topic === 'highlight-film' || topic === 'social-media-communication' || topic === 'camps-showcases' || topic === 'recruiting-101' || isCollegeVisits;
       const athleticContent = document.getElementById('athletic-development-content');
       athleticContent.hidden = topic !== 'athletic-development' || !hasAthleticContent;
       athleticContent.querySelectorAll('article').forEach(article => {
@@ -3241,7 +3760,8 @@ John Doe</pre>
       });
       [
         { topic: 'social-media-communication', prefix: 'communication' },
-        { topic: 'camps-showcases', prefix: 'camps' }
+        { topic: 'camps-showcases', prefix: 'camps' },
+        { topic: 'recruiting-101', prefix: 'recruiting-101' }
       ].forEach(guide => {
         const subnav = document.getElementById(guide.prefix + '-subnav');
         const content = document.getElementById(guide.prefix + '-content');
@@ -3293,6 +3813,43 @@ John Doe</pre>
     }));
     window.addEventListener('popstate', showResourceTopic);
     showResourceTopic();
+
+    const academicChecklist = document.getElementById('recruiting-101-checklist');
+    if (academicChecklist) {
+      const checklistItems = [...academicChecklist.querySelectorAll('input[type="checkbox"]')];
+      const checklistProgress = document.getElementById('academic-checklist-progress');
+      const checklistCount = document.getElementById('academic-checklist-count');
+      const updateChecklist = () => {
+        const completed = checklistItems.filter(item => item.checked).length;
+        checklistProgress.value = completed;
+        checklistCount.textContent = `${completed}/9 complete`;
+      };
+      checklistItems.forEach(item => item.addEventListener('change', updateChecklist));
+      updateChecklist();
+    }
+
+    const nilGross = document.getElementById('nil-gross');
+    const nilAgentRate = document.getElementById('nil-agent-rate');
+    const nilTaxRate = document.getElementById('nil-tax-rate');
+    if (nilGross && nilAgentRate && nilTaxRate) {
+      const formatCurrency = value => new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+      }).format(value);
+      const updateNilCalculator = () => {
+        const gross = Math.max(0, Number(nilGross.value) || 0);
+        const agentRate = Math.min(100, Math.max(0, Number(nilAgentRate.value) || 0));
+        const taxRate = Math.min(100, Math.max(0, Number(nilTaxRate.value) || 0));
+        const agentFee = gross * agentRate / 100;
+        const taxReserve = gross * taxRate / 100;
+        document.getElementById('nil-agent-result').textContent = formatCurrency(agentFee);
+        document.getElementById('nil-tax-result').textContent = formatCurrency(taxReserve);
+        document.getElementById('nil-remaining-result').textContent = formatCurrency(Math.max(0, gross - agentFee - taxReserve));
+      };
+      [nilGross, nilAgentRate, nilTaxRate].forEach(input => input.addEventListener('input', updateNilCalculator));
+      updateNilCalculator();
+    }
 
     document.querySelectorAll('.email-copy-button').forEach(button => {
       button.addEventListener('click', async () => {
