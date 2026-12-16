@@ -5004,9 +5004,15 @@ body.player-profile-theme .clickable-gpa:hover {
 
 body.player-profile-theme .profile-action-grid {
   margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 15px;
+}
+
+body.player-profile-theme .profile-action-grid > .profile-action-card {
+  flex: 0 0 calc((100% - 75px) / 6);
+  min-width: 0;
 }
 
 body.player-profile-theme .profile-action-card {
@@ -5581,8 +5587,8 @@ body.player-profile-theme .contact-details strong {
 }
 
 @media (max-width: 1024px) {
-  body.player-profile-theme .profile-action-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  body.player-profile-theme .profile-action-grid > .profile-action-card {
+    flex-basis: calc((100% - 30px) / 3);
   }
 
   body.player-profile-theme .profile-about-academics-grid {
@@ -5611,8 +5617,8 @@ body.player-profile-theme .contact-details strong {
 }
 
 @media (max-width: 640px) {
-  body.player-profile-theme .profile-action-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  body.player-profile-theme .profile-action-grid > .profile-action-card {
+    flex-basis: calc((100% - 15px) / 2);
   }
 
   body.player-profile-theme .profile-meta-badges-themed {
