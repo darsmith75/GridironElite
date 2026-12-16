@@ -1,7 +1,7 @@
 const express = require('express');
 const db = require('../database');
 const { requireAuth } = require('../middleware/auth');
-const { normalizeAudience, buildSourceHash, generateScoutingSummary, generatePlayerRating } = require('../ai-provider');
+const { normalizeAudience, buildSourceHash, generateScoutingSummary } = require('../ai-provider');
 const {
   isAiGenerationEnabled, parseAiPlayerId, isAiGenerationRateLimited,
   mapSummaryRow, logAiEvent, canAccessPlayerSummary,
@@ -182,113 +182,12 @@ router.post('/ai/player/:playerUserId/summary/:summaryId/feedback', requireAuth,
   }
 });
 
-// AI: Get cached player rating
-router.get('/ai/player/:playerUserId/rating', requireAuth, async (req, res) => {
-  try {
-    const playerUserId = parseAiPlayerId(req.params.playerUserId);
-    if (!playerUserId) {
-      return res.status(400).json({ error: 'Invalid player ID' });
-    }
-
-    if (!(await canAccessPlayerSummary(req, playerUserId))) {
-      return res.status(403).json({ error: 'Forbidden' });
-    }
-
-    const row = await db.prepare(
-      'SELECT overall_score, scores_json, model_name, updated_at FROM ai_player_ratings WHERE player_user_id = ?'
-    ).get(playerUserId);
-
-    if (!row) {
-      return res.status(404).json({ error: 'No rating found' });
-    }
-
-    res.json({
-      overallScore: row.overall_score,
-      categories: typeof row.scores_json === 'string' ? JSON.parse(row.scores_json) : row.scores_json,
-      modelName: row.model_name,
-      updatedAt: row.updated_at
-    });
-  } catch (error) {
-    console.error('AI rating fetch error:', error);
-    res.status(500).json({ error: 'Failed to fetch rating' });
-  }
+router.get('/ai/player/:playerUserId/rating', requireAuth, (req, res) => {
+  res.status(410).json({ error: 'AI player ratings are no longer available' });
 });
 
-// AI: Generate (or regenerate) player rating
-router.post('/ai/player/:playerUserId/rating/generate', requireAuth, async (req, res) => {
-  try {
-    if (!isAiGenerationEnabled()) {
-      return res.status(503).json({ error: 'AI features are not enabled' });
-    }
-
-    const playerUserId = parseAiPlayerId(req.params.playerUserId);
-    if (!playerUserId) {
-      return res.status(400).json({ error: 'Invalid player ID' });
-    }
-
-    if (!(await canAccessPlayerSummary(req, playerUserId))) {
-      return res.status(403).json({ error: 'Forbidden' });
-    }
-
-    if (req.session.role !== 'admin' && await isAiGenerationRateLimited(req.session.userId, playerUserId)) {
-      return res.status(429).json({ error: 'Rate limit reached. Try again shortly.' });
-    }
-
-    const sourceBundle = await loadPlayerSummarySourceBundle(playerUserId);
-    if (!sourceBundle) {
-      return res.status(404).json({ error: 'Player not found' });
-    }
-
-    const sourceHash = buildSourceHash(sourceBundle);
-
-    // Return cached rating if data hasn't changed
-    const existing = await db.prepare(
-      'SELECT overall_score, scores_json, model_name, updated_at FROM ai_player_ratings WHERE player_user_id = ? AND source_hash = ?'
-    ).get(playerUserId, sourceHash);
-
-    if (existing) {
-      return res.json({
-        overallScore: existing.overall_score,
-        categories: typeof existing.scores_json === 'string' ? JSON.parse(existing.scores_json) : existing.scores_json,
-        modelName: existing.model_name,
-        updatedAt: existing.updated_at,
-        cached: true
-      });
-    }
-
-    const result = await generatePlayerRating({ player: sourceBundle });
-
-    const scoresJson = JSON.stringify(result.categories);
-
-    await db.prepare(`
-      INSERT INTO ai_player_ratings (player_user_id, source_hash, overall_score, scores_json, model_name, updated_at)
-      VALUES (?, ?, ?, ?::jsonb, ?, CURRENT_TIMESTAMP)
-      ON CONFLICT (player_user_id) DO UPDATE SET
-        source_hash = EXCLUDED.source_hash,
-        overall_score = EXCLUDED.overall_score,
-        scores_json = EXCLUDED.scores_json,
-        model_name = EXCLUDED.model_name,
-        updated_at = EXCLUDED.updated_at
-    `).run(playerUserId, sourceHash, result.overallScore, scoresJson, result.modelName);
-
-    await logAiEvent({
-      eventType: 'rating_generated',
-      actorUserId: req.session.userId,
-      playerUserId,
-      summaryId: null,
-      metadata: { modelName: result.modelName, overallScore: result.overallScore }
-    });
-
-    res.json({
-      overallScore: result.overallScore,
-      categories: result.categories,
-      modelName: result.modelName,
-      cached: false
-    });
-  } catch (error) {
-    console.error('AI rating generate error:', error);
-    res.status(500).json({ error: 'Failed to generate rating' });
-  }
+router.post('/ai/player/:playerUserId/rating/generate', requireAuth, (req, res) => {
+  res.status(410).json({ error: 'AI player ratings are no longer available' });
 });
 
 module.exports = router;

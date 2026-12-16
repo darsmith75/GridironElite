@@ -106,9 +106,9 @@
               <span class="edit-tab-icon profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/physicalMetrics.PNG" alt=""></span>
               <span class="edit-tab-title profile-action-title">Physical Metrics</span><span class="profile-action-arrow" aria-hidden="true">›</span>
             </button>
-            <button type="button" class="edit-tab-btn profile-action-card" data-tab-btn="academic" onclick="showEditTab('academic')" role="tab" aria-selected="false">
-              <span class="edit-tab-icon profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/academic.PNG" alt=""></span>
-              <span class="edit-tab-title profile-action-title">Academic</span><span class="profile-action-arrow" aria-hidden="true">›</span>
+            <button type="button" class="edit-tab-btn profile-action-card" data-tab-btn="performance" onclick="showEditTab('performance')" role="tab" aria-selected="false">
+              <span class="edit-tab-icon profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/action-performance.png" alt=""></span>
+              <span class="edit-tab-title profile-action-title">Performance</span><span class="profile-action-arrow" aria-hidden="true">›</span>
             </button>
             <button type="button" class="edit-tab-btn profile-action-card" data-tab-btn="game-stats" onclick="showEditTab('game-stats')" role="tab" aria-selected="false">
               <span class="edit-tab-icon profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/gameStatistics.PNG" alt=""></span>
@@ -160,6 +160,14 @@
               </select>
             </div>
 
+            <div class="form-section" data-tab="personal">
+              <h3>Academic</h3>
+              <label>GPA:</label>
+              <input type="number" step="0.01" name="gpa" placeholder="GPA">
+              <label>Achievement:</label>
+              <input type="text" name="achievement" placeholder="e.g. Honor Roll, State Champion, Team Captain">
+            </div>
+
             <div class="form-section" data-tab="physical">
               <h3>Physical Metrics</h3>
               <label>Height (ft/in):</label>
@@ -200,14 +208,6 @@
               <input type="number" step="0.1" name="handSize" placeholder="Hand Size (inches)">
               <label class="metric-label-with-tip">Wingspan (inches): <span class="metric-tip-icon" data-tip-key="wingspan" aria-label="Pro tip" role="button" tabindex="0">i</span></label>
               <input type="number" step="0.1" name="wingspan" placeholder="Wingspan (inches)">
-            </div>
-
-            <div class="form-section" data-tab="academic">
-              <h3>Academic</h3>
-              <label>GPA:</label>
-              <input type="number" step="0.01" name="gpa" placeholder="GPA">
-              <label>Achievement:</label>
-              <input type="text" name="achievement" placeholder="e.g. Honor Roll, State Champion, Team Captain">
             </div>
 
             <div class="form-section full-width" data-tab="personal">
@@ -2184,13 +2184,6 @@
           ${profile.height ? `<span class="meta-badge profile-meta-badge-themed"><span class="meta-badge-icon" aria-hidden="true"><svg class="profile-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"></line><polyline points="8 7 12 3 16 7"></polyline><polyline points="8 17 12 21 16 17"></polyline></svg></span><span>${formatHeightDisplay(profile.height)}</span></span>` : ''}
           ${profile.weight ? `<span class="meta-badge profile-meta-badge-themed"><span class="meta-badge-icon" aria-hidden="true"><svg class="profile-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><rect x="6" y="9" width="2" height="6" rx="1"></rect><rect x="16" y="9" width="2" height="6" rx="1"></rect><rect x="8" y="10" width="8" height="4" rx="1"></rect></svg></span><span>${profile.weight} lbs</span></span>` : ''}
         </div>
-        <div class="rating-badge-wrap">
-          <button id="myRatingBadge" type="button" class="rating-badge" aria-label="My rating, view breakdown"><span class="rating-badge-score">--</span><span class="rating-badge-label">My Rating <small>Not rated</small></span></button>
-          <div class="rating-popover">
-            <div class="rating-popover-header"><strong>My Rating</strong></div>
-            <div id="myAiRatingContent"><p style="color:#7a8a9e;font-size:13px;margin:0;">Loading...</p></div>
-          </div>
-        </div>
         <div class="profile-action-grid">
           <button onclick="showEditMode()" class="profile-action-card" type="button">
             <span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/action-edit-profile.png" alt=""></span>
@@ -2224,7 +2217,7 @@
           </button>
           <button onclick="window.location.href='resources.html'" class="profile-action-card" type="button">
             <span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/action-resources.png" alt=""></span>
-            <span class="profile-action-title">Resources</span>
+            <span class="profile-action-title">Recruiting 101</span>
             <span class="profile-action-desc">Access guides, videos, and tools.</span>
             <span class="profile-action-arrow">›</span>
           </button>
@@ -2455,73 +2448,6 @@
       applyMetricTipsToIcons();
       initCollegeLogoDragAndDrop();
     }
-
-    // ─── Player Ratings (read-only view) ────────────────────────────────────
-
-    function myRatingColor(score) {
-      if (score >= 85) return '#1a9e5c';
-      if (score >= 70) return '#27ae60';
-      if (score >= 55) return '#f39c12';
-      if (score >= 40) return '#e67e22';
-      return '#e74c3c';
-    }
-
-    function myRatingLabel(score) {
-      if (score >= 85) return 'Elite';
-      if (score >= 70) return 'Above Avg';
-      if (score >= 55) return 'Average';
-      if (score >= 40) return 'Below Avg';
-      return 'Developing';
-    }
-
-    function buildMyRatingMeter(label, score, description) {
-      const color = myRatingColor(score);
-      return `
-        <div style="margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
-            <span style="font-size:13px;font-weight:600;color:#1e3c72;">${label}</span>
-            <span style="font-size:13px;font-weight:700;color:${color};">${score} <span style="font-weight:400;font-size:11px;color:#7a8a9e;">${myRatingLabel(score)}</span></span>
-          </div>
-          <div style="background:#e8edf2;border-radius:6px;height:10px;overflow:hidden;">
-            <div style="width:${score}%;background:${color};height:100%;border-radius:6px;"></div>
-          </div>
-          ${description ? `<p style="margin:5px 0 0;font-size:12px;color:#7a8a9e;line-height:1.4;">${description}</p>` : ''}
-        </div>`;
-    }
-
-    function renderMyRatingData(data) {
-      const color = myRatingColor(data.overallScore);
-      const label = myRatingLabel(data.overallScore);
-      const cats = (data.categories || []).map(c => buildMyRatingMeter(c.name, c.score, c.description)).join('');
-      const badge = document.getElementById('myRatingBadge');
-      badge.style.setProperty('--rating-color', color);
-      badge.setAttribute('aria-label', `My rating ${data.overallScore}, ${label}. View breakdown`);
-      badge.innerHTML = `<span class="rating-badge-score">${data.overallScore}</span><span class="rating-badge-label">My Rating <small>${label}</small></span>`;
-      return `
-        <div class="rating-breakdown">${cats}</div>`;
-    }
-
-    async function loadMyRatings() {
-      if (!playerProfileData || !playerProfileData.id) return;
-      const pid = playerProfileData.id;
-
-      // AI rating
-      try {
-        const res = await fetch(`/api/ai/player/${pid}/rating`);
-        const aiEl = document.getElementById('myAiRatingContent');
-        if (res.ok) {
-          const data = await res.json();
-          if (aiEl) aiEl.innerHTML = renderMyRatingData(data) + '<p class="rating-note" style="margin:12px 0 0;font-size:11px;color:#b0b8c5;">AI-generated estimate based on your reported metrics.</p>';
-        } else {
-          if (aiEl) aiEl.innerHTML = '<p style="color:#7a8a9e;font-size:13px;margin:0;">No AI rating generated yet. A coach or admin can generate one from your player detail page.</p>';
-        }
-      } catch (e) {
-        const aiEl = document.getElementById('myAiRatingContent');
-        if (aiEl) aiEl.innerHTML = '<p style="color:#7a8a9e;font-size:13px;margin:0;">No AI rating generated yet.</p>';
-      }
-    }
-
-    // ─────────────────────────────────────────────────────────────────────────
 
     function getEmbedUrl(url) {
       try {
@@ -3092,10 +3018,7 @@
       clearMediaUploadInputs();
 
       if (profile.id) {
-        await Promise.allSettled([
-          loadTopSchools(),
-          loadMyRatings()
-        ]);
+        await Promise.allSettled([loadTopSchools()]);
       }
     }
 

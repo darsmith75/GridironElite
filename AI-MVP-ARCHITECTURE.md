@@ -5,6 +5,8 @@ Launch one AI feature first: Player Scouting Summary.
 
 This MVP adds a generated summary to player detail views, with strict safety controls, low operating cost, and clear measurement.
 
+AI player ratings have been retired. Their former read and generation endpoints return HTTP 410; existing stored ratings are retained but are not exposed by the application.
+
 ## Why this first
 - High value for agents and recruiters viewing player profiles
 - Uses data you already collect (metrics, GPA, bio, videos)

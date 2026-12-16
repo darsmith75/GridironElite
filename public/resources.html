@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Player Resources</title>
+  <title>Recruiting 101</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -639,7 +639,7 @@
       <main class="resources-shell">
         <a href="player-profile.html" class="resources-back-link" id="resources-back">← Back to My Profile</a>
         <section class="resources-hero">
-          <h1>Resources</h1>
+          <h1>Recruiting 101</h1>
         </section>
 
         <div class="resources-grid" id="resources-grid">
@@ -648,7 +648,7 @@
           <a class="profile-action-card resources-card" href="resources.html?topic=social-media-communication"><span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/communication.PNG" alt=""></span><span class="profile-action-title resources-card-title">Social Media &amp; Communication</span><span class="profile-action-arrow" aria-hidden="true">›</span></a>
           <a class="profile-action-card resources-card" href="resources.html?topic=camps-showcases"><span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/campsAndShowcases.PNG" alt=""></span><span class="profile-action-title resources-card-title">Camps &amp; Showcases</span><span class="profile-action-arrow" aria-hidden="true">›</span></a>
           <a class="profile-action-card resources-card" href="resources.html?topic=college-visits"><span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/collegeVisits.PNG" alt=""></span><span class="profile-action-title resources-card-title">College Visits</span><span class="profile-action-arrow" aria-hidden="true">›</span></a>
-          <a class="profile-action-card resources-card" href="resources.html?topic=recruiting-101"><span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/recruiting101.PNG" alt=""></span><span class="profile-action-title resources-card-title">Recruiting 101</span><span class="profile-action-arrow" aria-hidden="true">›</span></a>
+          <a class="profile-action-card resources-card" href="resources.html?topic=recruiting-101"><span class="profile-action-icon" aria-hidden="true"><img class="profile-action-icon-img" src="/images/card-images/recruiting101.PNG" alt=""></span><span class="profile-action-title resources-card-title">Resources</span><span class="profile-action-arrow" aria-hidden="true">›</span></a>
         </div>
         <section class="resources-topic" id="resources-topic" hidden>
           <nav class="resources-subnav" id="athletic-development-subnav" aria-label="Athletic Development sections" hidden>
@@ -689,7 +689,7 @@
             <img class="resources-topic-logo" id="resources-topic-logo" alt="" hidden>
             <h2 id="resources-topic-title"></h2>
           </div>
-          <nav class="resources-subnav" id="recruiting-101-subnav" aria-label="Recruiting 101 sections" hidden>
+          <nav class="resources-subnav" id="recruiting-101-subnav" aria-label="Resources sections" hidden>
             <a href="resources.html?topic=recruiting-101&amp;section=college-football-landscape">Football Landscape</a>
             <a href="resources.html?topic=recruiting-101&amp;section=academics-eligibility">Academics &amp; Eligibility</a>
             <a href="resources.html?topic=recruiting-101&amp;section=offers-scholarships">Offers &amp; Scholarships</a>
@@ -3717,7 +3717,7 @@ John Doe</pre>
         topicLogo.hidden = true;
       }
       if (!selectedCard) {
-        document.title = 'Player Resources';
+        document.title = 'Recruiting 101';
         return;
       }
       const title = selectedCard.querySelector('.profile-action-title').textContent;
@@ -3802,7 +3802,7 @@ John Doe</pre>
         guide.hidden = topic !== 'highlight-film' || guide.dataset.eligible !== 'true';
       });
       if (topic === 'highlight-film') showPositionHighlightGuide();
-      document.title = document.getElementById('resources-topic-title').textContent + ' | Resources';
+      document.title = document.getElementById('resources-topic-title').textContent + ' | Recruiting 101';
     }
 
     [...resourceCards, ...document.querySelectorAll('.resources-subnav a')].forEach(card => card.addEventListener('click', event => {
