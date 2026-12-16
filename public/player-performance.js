@@ -1,458 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Player Athletic Metrics</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    .metrics-shell {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 8px 0 20px;
-    }
-    .metrics-back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      color: #1e3c72;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .metrics-back-link:hover {
-      text-decoration: underline;
-    }
-    .metrics-hero {
-      background: linear-gradient(135deg, #051f56 0%, #0a2f7c 60%, #1a4fa8 100%);
-      border-radius: 14px;
-      color: #fff;
-      padding: 26px 28px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 28px rgba(5,20,70,0.35);
-    }
-    .metrics-hero h1 {
-      margin: 0 0 6px;
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(26px, 3.5vw, 38px);
-      letter-spacing: 0.6px;
-      color: #fff;
-    }
-    .metrics-hero p {
-      margin: 0;
-      color: rgba(255,255,255,0.88);
-      font-size: 14px;
-      line-height: 1.5;
-      max-width: 760px;
-    }
-    .metrics-tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .partner-spotlight {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
-      border: 1px solid #d7e3f5;
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: 0 6px 18px rgba(23, 49, 95, 0.12);
-    }
-    .partner-logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      border: 1px solid #dde7f5;
-      border-radius: 10px;
-      padding: 8px 10px;
-      min-width: 148px;
-    }
-    .partner-logo-wrap img {
-      display: block;
-      height: 34px;
-      width: auto;
-      object-fit: contain;
-    }
-    .partner-kicker {
-      margin: 0 0 4px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #3f5e8f;
-    }
-    .partner-title {
-      margin: 0;
-      font-family: 'Oswald', sans-serif;
-      font-size: 18px;
-      color: #0b1f4b;
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: 0.2px;
-    }
-    .partner-copy {
-      margin: 4px 0 0;
-      color: #425978;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .partner-metric-tip {
-      margin: 6px 0 0;
-      color: #1e3c72;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .partner-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      border: 1px solid #163f8f;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #041f58 0%, #082d79 100%);
-      color: #f8fbff;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(7,25,66,0.26);
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-    .partner-cta:hover {
-      background: linear-gradient(135deg, #0a2b73 0%, #1142a4 100%);
-      border-color: #295ab3;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(7,25,66,0.32);
-    }
-    .metrics-tab {
-      border: 1px solid #d9dfe8;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #ffffff 0%, #f4f6fb 100%);
-      padding: 12px 12px;
-      text-align: left;
-      font-size: 14px;
-      font-weight: 600;
-      color: #0f1f3f;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(14,34,74,0.08);
-    }
-    .metrics-tab:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(6,23,63,0.12);
-      border-color: #caa355;
-    }
-    .metrics-tab.active {
-      border-color: #c9962e;
-      background: linear-gradient(180deg, #fffdf7 0%, #fdf6e6 100%);
-      box-shadow: 0 0 0 2px rgba(201,150,46,0.25), 0 6px 16px rgba(6,23,63,0.1);
-      color: #0b1f4b;
-    }
-    .metrics-panel {
-      background: linear-gradient(180deg, #ffffff 0%, #f4f6fb 100%);
-      border: 1px solid #d5deea;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(14,34,74,0.1);
-    }
-    .metric-title-row h2 {
-      margin: 0;
-      color: #0b1f4b;
-      font-family: 'Oswald', sans-serif;
-      font-size: 22px;
-      letter-spacing: 0.3px;
-    }
-    .metric-performance-card {
-      margin-top: 12px;
-      margin-bottom: 12px;
-      border-radius: 12px;
-      border: 1px solid #d1def1;
-      background: linear-gradient(135deg, #fffdf5 0%, #fef8e8 100%);
-      padding: 14px 16px;
-      box-shadow: 0 4px 12px rgba(201,150,46,0.1);
-    }
-    .metric-performance-label {
-      margin: 0;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #7a5800;
-    }
-    .metric-performance-value {
-      margin: 5px 0 0;
-      font-size: 34px;
-      line-height: 1.05;
-      font-weight: 900;
-      color: #c9962e;
-      letter-spacing: 0.01em;
-    }
-    .metric-performance-sub {
-      margin: 7px 0 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: #8a6600;
-    }
-    .metric-performance-card.no-value {
-      border-color: #d5deea;
-      background: #f8fbff;
-      box-shadow: none;
-    }
-    .metric-performance-card.no-value .metric-performance-value {
-      color: #5f7494;
-      font-size: 22px;
-      font-weight: 800;
-    }
-    .metric-performance-card.no-value .metric-performance-sub {
-      color: #6f819d;
-      font-weight: 600;
-    }
-    .metric-help-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .metric-help-card {
-      border: 1px solid #dbe5f3;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      padding: 12px;
-      box-shadow: 0 2px 6px rgba(14,34,74,0.06);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .metric-help-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(6,23,63,0.09);
-    }
-    .metric-help-card h3 {
-      margin: 0 0 7px;
-      font-size: 14px;
-      color: #0b1f4b;
-      font-family: 'Oswald', sans-serif;
-      letter-spacing: 0.2px;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .metric-help-card p {
-      margin: 0;
-      color: #364a67;
-      font-size: 13px;
-      line-height: 1.52;
-    }
-    .metric-video-box {
-      margin-top: 12px;
-      border: 1px dashed #c7d0da;
-      border-radius: 10px;
-      padding: 12px;
-      background: #fbfdff;
-    }
-    .metric-video-box video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 8px;
-      background: #000;
-    }
-    .metric-video-note {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #5a6d8a;
-      font-weight: 600;
-    }
-    .metric-yt-box {
-      margin-top: 12px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #000;
-      position: relative;
-      padding-top: 56.25%;
-    }
-    .metric-yt-box iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    .metric-yt-label {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #5a6d8a;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    @media (max-width: 720px) {
-      .metrics-hero {
-        padding: 20px;
-      }
-      .metrics-hero h1 {
-        font-size: 24px;
-      }
-      .metrics-tabs {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      }
-      .partner-spotlight {
-        grid-template-columns: 1fr;
-        text-align: left;
-        gap: 12px;
-      }
-      .partner-logo-wrap {
-        min-width: 0;
-        justify-content: flex-start;
-        width: fit-content;
-      }
-      .partner-cta {
-        width: 100%;
-      }
-      .metrics-panel {
-        padding: 16px;
-      }
-    }
-  </style>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-</head>
-<body class="player-profile-theme">
-  <div class="dashboard-wrapper">
-    <header class="dashboard-header">
-      <div class="header-content">
-        <div class="header-left">
-          <img src="/images/GridIronLogoWhiteBG.png" alt="" class="header-logo">
-        </div>
-        <nav class="top-nav-menu">
-            <a href="agent-dashboard.html" class="nav-link">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10.5z"/><path d="M9 21V13h6v8"/></svg>
-              Home
-            </a>
-          <a href="teams.html" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Teams
-          </a>
-          <a href="player-profile.html" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.866 3.582-7 8-7s8 3.134 8 7"/></svg>
-            My Profile
-          </a>
-          <a href="#" onclick="logout(); return false;" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Sign out
-          </a>
-        </nav>
-      </div>
-    </header>
+'use strict';
 
-  <!-- Compare Modal -->
-  <div id="compareModal" onclick="if (event.target === this) closeCompareModal();" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.68); z-index:10040; padding:20px; overflow:auto;">
-    <div style="max-width:980px; margin:40px auto; background:#fff; border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,0.24); overflow:hidden;">
-      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:22px 24px; border-bottom:1px solid #e4ebf3;">
-        <div>
-          <h2 style="margin:0; color:#1e3c72; font-size:22px;">Compare Metrics</h2>
-          <p style="margin:6px 0 0; color:#6c7b8f; font-size:14px;">Compare this athlete against benchmark groups.</p>
-        </div>
-        <button type="button" onclick="closeCompareModal()" style="border:none; background:#eef3f9; color:#385884; width:38px; height:38px; border-radius:10px; font-size:20px; cursor:pointer;">×</button>
-      </div>
-      <div style="padding:22px 24px;">
-        <div id="compareBenchmarkNote" style="display:none; margin-bottom:16px; padding:12px 14px; border-radius:12px; background:#f5f8fc; color:#526177; font-size:13px; line-height:1.5;"></div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
-          <div>
-            <label style="display:block; font-size:12px; font-weight:700; color:#6c7b8f; margin-bottom:6px;">Benchmark Level</label>
-            <select id="compareLevelSelect" onchange="handleCompareLevelChange()" class="agent-sort-select">
-              <option value="nfl">NFL</option>
-              <option value="college_fbs">College FBS</option>
-            </select>
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:700; color:#6c7b8f; margin-bottom:6px;">Position Group</label>
-            <select id="comparePositionSelect" onchange="renderCompareModalContent()" class="agent-sort-select"></select>
-          </div>
-          <div>
-            <label style="display:block; font-size:12px; font-weight:700; color:#6c7b8f; margin-bottom:6px;">Benchmark Basis</label>
-            <select id="compareBasisSelect" onchange="renderCompareModalContent()" class="agent-sort-select">
-              <option value="p50">Median</option>
-              <option value="prototype">Prototype</option>
-            </select>
-          </div>
-        </div>
-        <div id="compareSummaryCards"></div>
-        <div id="compareMetricsTableWrap" style="margin-top:18px;"></div>
-      </div>
-    </div>
-  </div>
-
-    <div class="dashboard-container">
-      <div class="metrics-shell">
-        <a href="player-profile.html" class="metrics-back-link">Back to My Profile</a>
-        <section class="metrics-hero">
-          <h1>Performance</h1>
-          <p>Review each metric in one place. Use the tabs to inspect your current value and focus on where to improve next.</p>
-          <button type="button" onclick="openCompareModal()" class="player-card-btn" style="margin-top:14px;">Compare Performance</button>
-        </section>
-
-        <section class="partner-spotlight" aria-label="Garage Strength partner spotlight">
-          <a href="https://www.garagestrength.com/" target="_blank" rel="noopener noreferrer" class="partner-logo-wrap" aria-label="Visit Garage Strength website">
-            <img src="/images/logos/garageStrengthLogo.avif" alt="Garage Strength">
-          </a>
-          <div>
-            <p class="partner-kicker">Partner Training Resource</p>
-            <h2 class="partner-title">Improve Your Player Performance with Garage Strength</h2>
-            <p class="partner-copy">Get athlete-focused strength and speed training designed to help you raise your numbers across key football metrics.</p>
-            <p id="partnerMetricTip" class="partner-metric-tip"></p>
-          </div>
-          <a href="https://www.garagestrength.com/" target="_blank" rel="noopener noreferrer" class="partner-cta">Train with Garage Strength</a>
-        </section>
-
-        <div id="metricsTabs" class="metrics-tabs"></div>
-
-        <section class="metrics-panel">
-          <div class="metric-title-row">
-            <h2 id="metricTitle">Metric</h2>
-          </div>
-          <div class="metric-performance-card no-value" id="metricPerformanceCard">
-            <p class="metric-performance-label">Your Performance</p>
-            <p class="metric-performance-value" id="metricValue">No value yet</p>
-            <p class="metric-performance-sub" id="metricPerformanceSub">Add this metric in your profile to track your progress.</p>
-          </div>
-          <div class="metric-help-grid">
-            <article class="metric-help-card">
-              <h3>Why It Matters</h3>
-              <p id="metricWhy">This metric helps coaches compare athletic readiness and projection.</p>
-            </article>
-            <article class="metric-help-card">
-              <h3>How To Improve</h3>
-              <p id="metricHow">Use consistent training, quality recovery, and repeat testing with good form.</p>
-            </article>
-          </div>
-          <div class="metric-video-box" id="metricVideoBox" style="display:none;">
-            <video id="metricVideo" controls></video>
-            <div class="metric-video-note" id="metricVideoNote"></div>
-          </div>
-          <div id="metricYtSection" style="display:none;">
-            <div class="metric-yt-box">
-              <iframe id="metricYtFrame" src="" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-            </div>
-            <div class="metric-yt-label">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              Instructional Video
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-  <script>
+(() => {
     const METRICS = [
       {
         key: 'forty_yard_dash',
@@ -923,7 +471,7 @@
       document.getElementById('metricHow').textContent = metric.how;
 
       const rawValue = profile ? profile[metric.key] : null;
-      let valueText = 'No value yet';
+      let valueText = profile ? 'No value yet' : 'Unavailable';
       const performanceSubEl = document.getElementById('metricPerformanceSub');
       const performanceCardEl = document.getElementById('metricPerformanceCard');
       const hasValue = !!rawValue;
@@ -936,9 +484,11 @@
       }
       document.getElementById('metricValue').textContent = valueText;
       if (performanceSubEl) {
-        performanceSubEl.textContent = hasValue
-          ? ('Current ' + metric.label)
-          : 'Add this metric in your profile to track your progress.';
+        performanceSubEl.textContent = !profile
+          ? 'Your profile could not be loaded.'
+          : hasValue
+            ? ('Current ' + metric.label)
+            : 'Add this metric in your profile to track your progress.';
       }
       if (performanceCardEl) {
         performanceCardEl.classList.toggle('no-value', !hasValue);
@@ -979,36 +529,57 @@
     }
 
     async function initMetricPage() {
-      const user = await checkAuth('player');
-      if (!user) return;
-
+      const errors = [];
       try {
         const res = await fetch('/api/player/profile');
-        if (res.ok) {
-          profile = await res.json();
-          metricVideoMap = getMetricVideoMap(profile);
-        }
-      } catch (_) {
+        if (!res.ok) throw new Error('Profile request failed: ' + res.status);
+        profile = await res.json();
+        metricVideoMap = getMetricVideoMap(profile);
+      } catch (error) {
+        console.error('Unable to load performance profile:', error);
+        errors.push('your performance values and videos');
         profile = null;
         metricVideoMap = {};
       }
 
       try {
         const tipRes = await fetch('/api/player/metric-pro-tips');
-        if (tipRes.ok) {
-          const tipData = await tipRes.json();
-          metricYoutubeUrls = tipData.youtube_urls || {};
-        }
-      } catch (_) {
+        if (!tipRes.ok) throw new Error('Training tips request failed: ' + tipRes.status);
+        const tipData = await tipRes.json();
+        metricYoutubeUrls = tipData.youtube_urls || {};
+      } catch (error) {
+        console.error('Unable to load performance training videos:', error);
+        errors.push('training videos');
         metricYoutubeUrls = {};
       }
 
       renderMetricTabs();
       renderMetricPanel();
+      const status = document.getElementById('performanceLoadStatus');
+      if (errors.length) {
+        status.textContent = 'Unable to load ' + errors.join(' or ') + '. Please reload the page to try again.';
+        status.hidden = false;
+      }
       logPageView('player_metrics');
     }
 
-    initMetricPage();
-  </script>
-</body>
-</html>
+    function setActive(active) {
+      const video = document.getElementById('metricVideo');
+      const frame = document.getElementById('metricYtFrame');
+      if (active) {
+        if (frame.dataset.savedSrc) {
+          frame.src = frame.dataset.savedSrc;
+          delete frame.dataset.savedSrc;
+        }
+      } else {
+        video.pause();
+        const src = frame.getAttribute('src');
+        if (src) {
+          frame.dataset.savedSrc = src;
+          frame.removeAttribute('src');
+        }
+      }
+    }
+
+    window.performanceMetrics = { init: initMetricPage, setActive, openCompareModal, closeCompareModal, handleCompareLevelChange, renderCompareModalContent };
+})();

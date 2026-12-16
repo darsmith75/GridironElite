@@ -6,6 +6,7 @@
   <title>Player Resources</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="position-blueprint.css">
+  <link rel="stylesheet" href="player-performance.css">
   <style>
     .resources-shell {
       max-width: 1100px;
@@ -48,7 +49,7 @@
     }
     .resources-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -1152,6 +1153,12 @@
             <span class="resources-tab-description">Capture workouts, film notes, conversations, and personal recruiting goals.</span>
             <span class="resources-tab-arrow" aria-hidden="true">→</span>
           </button>
+          <button class="resources-tab" data-tab="performance" type="button">
+            <span class="resources-tab-icon-wrap" aria-hidden="true">&#128170;</span>
+            <span class="resources-tab-title">Performance</span>
+            <span class="resources-tab-description">Review your metrics, training guidance, videos, and benchmarks.</span>
+            <span class="resources-tab-arrow" aria-hidden="true">→</span>
+          </button>
         </div>
 
         <section id="panel-timeline" class="resources-panel active">
@@ -1254,6 +1261,102 @@
               </ul>
             </article>
           </div>
+        </section>
+
+
+        <section id="panel-performance" class="resources-panel">
+  <div id="compareModal" onclick="if (event.target === this) performanceMetrics.closeCompareModal();" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.68); z-index:10040; padding:20px; overflow:auto;">
+    <div style="max-width:980px; margin:40px auto; background:#fff; border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,0.24); overflow:hidden;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:22px 24px; border-bottom:1px solid #e4ebf3;">
+        <div>
+          <h2 style="margin:0; color:#1e3c72; font-size:22px;">Compare Metrics</h2>
+          <p style="margin:6px 0 0; color:#6c7b8f; font-size:14px;">Compare this athlete against benchmark groups.</p>
+        </div>
+        <button type="button" onclick="performanceMetrics.closeCompareModal()" style="border:none; background:#eef3f9; color:#385884; width:38px; height:38px; border-radius:10px; font-size:20px; cursor:pointer;">×</button>
+      </div>
+      <div style="padding:22px 24px;">
+        <div id="compareBenchmarkNote" style="display:none; margin-bottom:16px; padding:12px 14px; border-radius:12px; background:#f5f8fc; color:#526177; font-size:13px; line-height:1.5;"></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#6c7b8f; margin-bottom:6px;">Benchmark Level</label>
+            <select id="compareLevelSelect" onchange="performanceMetrics.handleCompareLevelChange()" class="agent-sort-select">
+              <option value="nfl">NFL</option>
+              <option value="college_fbs">College FBS</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#6c7b8f; margin-bottom:6px;">Position Group</label>
+            <select id="comparePositionSelect" onchange="performanceMetrics.renderCompareModalContent()" class="agent-sort-select"></select>
+          </div>
+          <div>
+            <label style="display:block; font-size:12px; font-weight:700; color:#6c7b8f; margin-bottom:6px;">Benchmark Basis</label>
+            <select id="compareBasisSelect" onchange="performanceMetrics.renderCompareModalContent()" class="agent-sort-select">
+              <option value="p50">Median</option>
+              <option value="prototype">Prototype</option>
+            </select>
+          </div>
+        </div>
+        <div id="compareSummaryCards"></div>
+        <div id="compareMetricsTableWrap" style="margin-top:18px;"></div>
+      </div>
+    </div>
+  </div>
+
+          <section class="metrics-hero">
+          <h2>Performance</h2>
+          <p>Review each metric in one place. Use the tabs to inspect your current value and focus on where to improve next.</p>
+          <button type="button" onclick="performanceMetrics.openCompareModal()" class="player-card-btn" style="margin-top:14px;">Compare Performance</button>
+        </section>
+
+        <p id="performanceLoadStatus" role="alert" hidden></p>
+        <section class="partner-spotlight" aria-label="Garage Strength partner spotlight">
+          <a href="https://www.garagestrength.com/" target="_blank" rel="noopener noreferrer" class="partner-logo-wrap" aria-label="Visit Garage Strength website">
+            <img src="/images/logos/garageStrengthLogo.avif" alt="Garage Strength">
+          </a>
+          <div>
+            <p class="partner-kicker">Partner Training Resource</p>
+            <h2 class="partner-title">Improve Your Player Performance with Garage Strength</h2>
+            <p class="partner-copy">Get athlete-focused strength and speed training designed to help you raise your numbers across key football metrics.</p>
+            <p id="partnerMetricTip" class="partner-metric-tip"></p>
+          </div>
+          <a href="https://www.garagestrength.com/" target="_blank" rel="noopener noreferrer" class="partner-cta">Train with Garage Strength</a>
+        </section>
+
+        <div id="metricsTabs" class="metrics-tabs"></div>
+
+        <section class="metrics-panel">
+          <div class="metric-title-row">
+            <h2 id="metricTitle">Metric</h2>
+          </div>
+          <div class="metric-performance-card no-value" id="metricPerformanceCard">
+            <p class="metric-performance-label">Your Performance</p>
+            <p class="metric-performance-value" id="metricValue">No value yet</p>
+            <p class="metric-performance-sub" id="metricPerformanceSub">Add this metric in your profile to track your progress.</p>
+          </div>
+          <div class="metric-help-grid">
+            <article class="metric-help-card">
+              <h3>Why It Matters</h3>
+              <p id="metricWhy">This metric helps coaches compare athletic readiness and projection.</p>
+            </article>
+            <article class="metric-help-card">
+              <h3>How To Improve</h3>
+              <p id="metricHow">Use consistent training, quality recovery, and repeat testing with good form.</p>
+            </article>
+          </div>
+          <div class="metric-video-box" id="metricVideoBox" style="display:none;">
+            <video id="metricVideo" controls></video>
+            <div class="metric-video-note" id="metricVideoNote"></div>
+          </div>
+          <div id="metricYtSection" style="display:none;">
+            <div class="metric-yt-box">
+              <iframe id="metricYtFrame" src="" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+            <div class="metric-yt-label">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#ff0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              Instructional Video
+            </div>
+          </div>
+        </section>
         </section>
 
         <section id="panel-considerations" class="resources-panel">
@@ -1985,10 +2088,13 @@
 
   <script src="app.js"></script>
   <script src="position-blueprint.js"></script>
+  <script src="player-performance.js"></script>
   <script>
     const timelineYearOrder = ['freshman', 'sophomore', 'junior', 'senior'];
     let activePositionGuide = null;
     let recruitingTaskState = new Map();
+    let performanceAuthenticated = false;
+    let performanceInitialized = false;
 
     const recruitingTimelineData = {
       freshman: {
@@ -2226,7 +2332,7 @@
               'Complete Recruiting Calendar',
               'Prepare Senior Goals',
               'Improve Leadership',
-              { text: 'Arrive in Peak Condition', href: 'player-metrics.html', linkLabel: 'Performance' }
+              { text: 'Arrive in Peak Condition', href: 'player-recruiting.html?tab=performance', linkLabel: 'Performance' }
             ]
           },
           fall: {
@@ -2556,11 +2662,24 @@
         const playerYear = getPlayerTimelineYear();
         setTimeout(() => renderRoadmap(playerYear), 100);
       }
+      if (performanceInitialized) performanceMetrics.setActive(tabName === 'performance');
+      if (tabName === 'performance') initializePerformance();
+    }
+
+    function initializePerformance() {
+      if (!performanceAuthenticated || performanceInitialized) return;
+      performanceInitialized = true;
+      performanceMetrics.init().catch((error) => {
+        console.error('Unable to initialize performance:', error);
+        const status = document.getElementById('performanceLoadStatus');
+        status.textContent = 'Unable to load performance information. Please reload the page to try again.';
+        status.hidden = false;
+      });
     }
 
     function getResourcesTabFromUrl() {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      return ['timeline', 'position', 'journal'].includes(tab) ? tab : 'timeline';
+      return ['timeline', 'position', 'journal', 'performance'].includes(tab) ? tab : 'timeline';
     }
 
     function syncResourcesTabToUrl(tabName) {
@@ -2724,6 +2843,9 @@
     async function initResourcesPage() {
       const user = await checkAuth('player');
       if (!user) return;
+
+      performanceAuthenticated = true;
+      if (getResourcesTabFromUrl() === 'performance') initializePerformance();
 
       let initialTimelineYear = 'freshman';
       try {

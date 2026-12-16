@@ -230,6 +230,10 @@ app.get('/login', (req, res) => {
   res.sendFile(__dirname + '/public/index.html');
 });
 
+app.get('/player-metrics.html', (req, res) => {
+  res.redirect('/player-recruiting.html?tab=performance');
+});
+
 app.use(express.static('public'));
 
 // User uploads: redirect to Backblaze B2 when enabled; otherwise serve from local disk.
